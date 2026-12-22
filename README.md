@@ -1,116 +1,167 @@
+<div align="center">
+
 # Dental Caries Mobile Benchmark
 
-A Flutter-based Android application for benchmarking dental caries detection models in ONNX format on mobile devices.
+### On-Device Evaluation of ICDAS Dental Caries Detection Models
 
-This application is developed as the mobile evaluation component of the Dental Caries ICDAS YOLOv12 research project.
+A Flutter-based Android application for evaluating optimized dental caries detection models using ONNX Runtime, Kotlin, and OpenCV.
 
-## Features
+<br>
 
-- Load and select ONNX detection models.
-- Run single-image inference.
-- Run mobile inference benchmarks.
-- Perform batch evaluation on test images.
-- Apply image preprocessing through native OpenCV integration.
-- Visualize detection results and benchmark metrics.
-- Export batch prediction results in JSON format.
+![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
+![ONNX](https://img.shields.io/badge/Model-ONNX-005CED)
+![OpenCV](https://img.shields.io/badge/Computer_Vision-OpenCV-5C3EE8?logo=opencv&logoColor=white)
 
-## Model Variants
+<br>
 
-The application includes 12 C0 model variants.
+**Research Project | Mobile Model Benchmarking | Android**
 
-| Model | FP32 | FP16 | INT8 |
-|---|---|---|---|
-| C0 Baseline | Yes | Yes | Yes |
-| C0 Pruning 10% | Yes | Yes | Yes |
-| C0 Pruning 20% | Yes | Yes | Yes |
-| C0 Pruning 30% | Yes | Yes | Yes |
+</div>
 
-All models are located in `assets/models/` and registered in `pubspec.yaml`.
+---
 
-The ONNX model files are included because they are required application assets.
+## Overview
+
+Dental Caries Mobile Benchmark is an Android application developed to evaluate the inference performance of dental caries detection models on mobile devices.
+
+The application integrates Flutter, native Android functionality, OpenCV preprocessing, and ONNX Runtime to support model inference and batch evaluation.
+
+It is part of a research project on optimizing YOLOv12-based dental caries detection according to the International Caries Detection and Assessment System (ICDAS).
+
+## Key Features
+
+- **ONNX Model Selection** — Select between baseline and structured-pruned models.
+- **Multiple Model Formats** — Evaluate FP32, FP16, and INT8 models.
+- **Image Preprocessing** — Native OpenCV integration through Kotlin.
+- **Single Image Inference** — Run detection on an individual image.
+- **Batch Evaluation** — Evaluate models using a collection of test images.
+- **Benchmark Results** — Review inference and performance measurements.
+- **JSON Export** — Save batch prediction results for further analysis.
+
+## Model Configurations
+
+The application includes 12 ONNX model variants.
+
+| Model Configuration | FP32 | FP16 | INT8 |
+|:---|:---:|:---:|:---:|
+| C0 Baseline | ✓ | ✓ | ✓ |
+| C0 Structured Pruning 10% | ✓ | ✓ | ✓ |
+| C0 Structured Pruning 20% | ✓ | ✓ | ✓ |
+| C0 Structured Pruning 30% | ✓ | ✓ | ✓ |
+
+All model files are available in `assets/models/` and registered in `pubspec.yaml`.
+
+**Model assets size:** approximately 131 MB.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Mobile framework | Flutter |
-| Programming language | Dart |
-| Android native integration | Kotlin |
-| Inference runtime | ONNX Runtime |
-| Image preprocessing | OpenCV |
-| Model format | ONNX |
+| Technology | Purpose |
+|:---|:---|
+| Flutter | Mobile application framework |
+| Dart | Application development |
+| Kotlin | Native Android integration |
+| ONNX Runtime | Deep learning model inference |
+| OpenCV | Image preprocessing |
+| Android | Mobile execution platform |
 
 ## Application Architecture
 
-The Flutter application handles model selection, image input, inference execution, benchmark operations, and result visualization.
+```mermaid
+flowchart TD
+    A["Input Image / Batch Dataset"] --> B["Flutter Application"]
+    B --> C["Image Preprocessing Request"]
+    C --> D["Kotlin MethodChannel"]
+    D --> E["OpenCV Image Processing"]
+    E --> F["Preprocessed Input"]
+    F --> G["ONNX Runtime"]
+    G --> H["Detection Results"]
+    H --> I["Benchmark Metrics"]
+    H --> J["JSON Prediction Output"]
 
-Native Android functionality is implemented in:
 
-`android/app/src/main/kotlin/com/gabeakasia/dental_caries_benchmark/MainActivity.kt`
+Native Android Integration
+Native image processing is implemented in:
 
-OpenCV is initialized locally through the Android application and exposed to Flutter through a MethodChannel.
+android/app/src/main/kotlin/com/gabeakasia/dental_caries_benchmark/MainActivity.kt
 
-The channel name is:
+Communication between Flutter and native Android code uses the following MethodChannel:
 
-`com.gabeakasia.dental_caries_benchmark/opencv`
+com.gabeakasia.dental_caries_benchmark/opencv
 
-Available native operations include OpenCV initialization and image preprocessing.
+OpenCV is initialized locally by the Android application.
+Tested Device
+Component	Specification
+Device	OPPO A92
+Operating System	Android 11
+Inference Model	ONNX
+Model Formats	FP32, FP16, INT8
+Results may vary depending on device hardware, execution provider, and model format.
+Project Structure
+dental-caries-mobile-benchmark/
+├── android/
+│   └── app/
+│       └── src/main/kotlin/
+│           └── com/gabeakasia/
+│               └── dental_caries_benchmark/
+│                   └── MainActivity.kt
+├── assets/
+│   └── models/
+│       ├── c0_baseline_fp32.onnx
+│       ├── c0_baseline_fp16.onnx
+│       ├── c0_baseline_int8.onnx
+│       └── ... (9 additional models)
+├── lib/
+│   └── main.dart
+├── test/
+├── pubspec.yaml
+├── pubspec.lock
+└── README.md
 
-## Tested Device
 
-| Component | Environment |
-|---|---|
-| Device | OPPO A92 |
-| Operating system | Android 11 |
-
-Performance measurements may vary depending on device hardware, Android version, execution provider, and model format.
-
-## Requirements
-
-- Flutter SDK compatible with Dart SDK `^3.14.0`.
-- Android SDK and Android build tools.
-- Android device or emulator.
-- ONNX model assets provided in this repository.
-
-## Installation
-
+Getting Started
+Requirements
+- Flutter SDK compatible with Dart SDK ^3.14.0
+- Android SDK and build tools
+- Android device or emulator
+- USB debugging enabled for physical-device testing
+Installation
 Clone the repository:
+git clone https://github.com/GabeSimanjuntak/dental-caries-mobile-benchmark.git
 
-    git clone https://github.com/GabeSimanjuntak/dental-caries-mobile-benchmark.git
 
-Enter the project directory:
+Open the project directory:
+cd dental-caries-mobile-benchmark
 
-    cd dental-caries-mobile-benchmark
 
-Install Flutter dependencies:
+Install dependencies:
+flutter pub get
 
-    flutter pub get
 
 Connect an Android device and run:
+flutter run
 
-    flutter run
 
-To build an APK:
+Build a release APK:
+flutter build apk --release
 
-    flutter build apk --release
 
-## Benchmark Workflow
+Benchmark Workflow
+1. Launch the application on an Android device.
+2. Select an available ONNX model.
+3. Select an image or prepare a batch evaluation dataset.
+4. Execute model inference.
+5. Review the detection results and benchmark measurements.
+6. Export prediction results in JSON format for further analysis.
+Related Research
+The model development and optimization pipeline is maintained in a separate repository.
 
-1. Open the application.
-2. Select an ONNX model.
-3. Select an input image or prepare a batch test dataset.
-4. Run inference or batch evaluation.
-5. Review the detection results and performance measurements.
-6. Save the generated evaluation output.
+Dental Caries ICDAS YOLOv12 Research
 
-Batch evaluation outputs include JSON prediction data for subsequent analysis.
+This research repository contains dataset preparation, model training, evaluation, structured pruning, fine-tuning, and ONNX quantization scripts.
+Scope and Disclaimer
+This project is intended for academic research and mobile model performance benchmarking.
 
-## Related Research Repository
+It is not a clinically validated dental diagnostic application.
 
-The model development, dataset preparation, training, evaluation, pruning, and quantization pipeline is maintained separately:
-
-[Dental Caries ICDAS YOLOv12 Research](https://github.com/GabeSimanjuntak/dental-caries-icdas-yolov12)
-
-## Research Disclaimer
-
-This application is intended for academic research and mobile performance benchmarking. It is not a clinically validated dental diagnostic application.
