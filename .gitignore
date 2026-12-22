@@ -1,0 +1,43 @@
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+.pub-cache/
+build/
+coverage/
+*.iml
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Android generated files
+.gradle/
+**/.gradle/
+android/local.properties
+android/key.properties
+android/captures/
+android/.cxx/
+android/app/build/
+
+# Build artifacts
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+
+# Local secrets
+.env
+.env.*
+*.bak
+*.backup

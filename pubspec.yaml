@@ -1,0 +1,42 @@
+name: dental_caries_benchmark
+description: "Dental Caries Mobile Benchmark"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  flutter_onnxruntime: ^1.9.1
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  archive: ^4.7.1
+  file_picker: ^13.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/models/c0_baseline_fp32.onnx
+    - assets/models/c0_baseline_fp16.onnx
+    - assets/models/c0_baseline_int8.onnx
+    - assets/models/c0_pruning10_fp32.onnx
+    - assets/models/c0_pruning10_fp16.onnx
+    - assets/models/c0_pruning10_int8.onnx
+    - assets/models/c0_pruning20_fp32.onnx
+    - assets/models/c0_pruning20_fp16.onnx
+    - assets/models/c0_pruning20_int8.onnx
+    - assets/models/c0_pruning30_fp32.onnx
+    - assets/models/c0_pruning30_fp16.onnx
+    - assets/models/c0_pruning30_int8.onnx
